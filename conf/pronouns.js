@@ -5,15 +5,15 @@ export default
         "icon": "ph:signature",
         "items": {
             "Main": [
-                "Lea",
-                "Powo", 
-            ],
-            "For fun": [
-                "Nicole",
-                "Vrizzy"
+                "Lea"
             ],
             "Aliases": [
+                "Powowo",
+                "Lea Houston",
                 "Nghariad"
+            ],
+            "For fun": [
+                "Vrizzy"
             ]
         }
     },
@@ -24,10 +24,9 @@ export default
             "Always": [
                 "She/Her", 
             ],
-            "Pookies only ;)": [
+            "Friends only": [
                 "It/Its",
             ]
         }
     }
-]
-;
+];

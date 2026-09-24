@@ -5,7 +5,7 @@
       <section>
         <h1 class="text-center pb-4">
           <Icon class="mx-.5" name="ph:sparkle"></Icon>
-          Hi_ I'm Pow
+          Hi_ I'm Lea
           <Icon class="mx-.5" name="ph:sparkle"></Icon>         
         </h1>
         <p class="text-center text-lg max-sm:text-base"><Icon name="ph:caret-double-right-bold"></Icon> Full-Stack Developer / Quantum Engineer</p>
@@ -22,7 +22,7 @@
         <section 
           class="flex flex-col col-span-4 transition-all gap-1 max-sm:hidden "
         >
-          <h1 class="text-center">What's a Pow?</h1>
+          <h1 class="text-center">What's a Lea?</h1>
           
           <nuxt-img src="/assets/images/tis_a_pow.webp" alt="this ia a pow">
             <SectionPronounsPrideflag

@@ -34,15 +34,15 @@ export default
           "icon": "fa6-brands:instagram",
           "spotlight":true
         },
-        {
-          "platform": "tumblr",
-          "name": "Tumblr",
-          "user": "@powowo",
-          "img": null,
-          "link": "https://www.tumblr.com/powowo",
-          "description": "Friendly blog, I don't really use that often...",
-          "icon": "fa6-brands:tumblr"
-        },
+        //{
+        //  "platform": "tumblr",
+        //  "name": "Tumblr",
+        //  "user": "@powowo",
+        //  "img": null,
+        //  "link": "https://www.tumblr.com/powowo",
+        //  "description": "Friendly blog, I don't really use that often...",
+        //  "icon": "fa6-brands:tumblr"
+        //},
         {
           "platform": "tiktok",
           "name": "TikTok",
@@ -52,15 +52,7 @@ export default
           "description": "This is my TikTok Profile, where I post all sorts of skits and videos.",
           "icon": "fa6-brands:tiktok"
         },
-        {
-          "platform": "youtube",
-          "name": "YouTube",
-          "user": "@powcat",
-          "img": null,
-          "link": "https://www.youtube.com/@powcat",
-          "description": "This is my creative outlet. Most of what's on this channel is music, but I'll occasionally also post YTPs, memes and parodies.",
-          "icon": "fa6-brands:youtube"
-        },
+
         {
           "platform": "steam",
           "name": "Steam",
@@ -86,7 +78,6 @@ export default
           "icon": "uil:medical",
           "spotlight":true
         },
-        
         {
           "platform": "paw-passport",
           "name": "PawPassport",
@@ -98,16 +89,16 @@ export default
           "spotlight":true
         },
         
-        {
-          "platform": "happy420",
-          "name": "Happy420",
-          "user": null,
-          "link": "https://happy-420.de/?ref=powo",
-          "img": null,
-          "description": "If you are German and you wanna buy Herbs or Research Chemicals, consider using my affiliate code on Happy420. They are my personal favorite source for resources to just let loose and experiment with.",
-          "icon": "mdi:weed",
-          "spotlight":true
-        },
+        //{
+        //  "platform": "happy420",
+        //  "name": "Happy420",
+        //  "user": null,
+        //  "link": "https://happy-420.de/?ref=powo",
+        //  "img": null,
+        //  "description": "If you are German and you wanna buy Herbs or Research Chemicals, consider using my affiliate code on Happy420. They are my personal favorite source for resources to just let loose and experiment with.",
+        //  "icon": "mdi:weed",
+        //  "spotlight":true
+        //},
         {
           "platform": "coming soon",
           "name": "Coming Soon",
@@ -118,6 +109,34 @@ export default
           "icon": "noto:building-construction",
           "spotlight":false
         },
+        {
+          "platform": "youtube",
+          "name": "YouTube",
+          "user": "@powcat",
+          "img": null,
+          "link": "https://www.youtube.com/@powcat",
+          "description": "This is my creative outlet. Most of what's on this channel is music, but I'll occasionally also post YTPs, memes and parodies.",
+          "icon": "fa6-brands:youtube"
+        },
+        {
+          "platform": "youtube",
+          "name": "Music Archival Project",
+          "user": "@reticenttracks",
+          "img": null,
+          "link": "https://www.youtube.com/@reticenttracks",
+          "description": "This is my creative outlet. Most of what's on this channel is music, but I'll occasionally also post YTPs, memes and parodies.",
+          "icon": "fa6-brands:youtube"
+        },
+        {
+          "platform": "youtube",
+          "name": "Top of the Reddit",
+          "user": "@topofthereddit",
+          "img": null,
+          "link": "https://www.youtube.com/@powcat",
+          "description": "This is my creative outlet. Most of what's on this channel is music, but I'll occasionally also post YTPs, memes and parodies.",
+          "icon": "fa6-brands:youtube"
+        },
+
       ]
     },
     // {

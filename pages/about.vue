@@ -12,7 +12,7 @@
       <section>
         <h1 class="text-center pb-4">
           <Icon class="mx-.5" name="ph:sparkle"></Icon>
-          Who is Pow?
+          Who is Lea?
           <Icon class="mx-.5" name="ph:sparkle"></Icon> 
         </h1>
         <p class="p-1 grid place-content-center gap-3">
