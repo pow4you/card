@@ -1,5 +1,8 @@
 {
-  "name": "nuxt-app",
+  "name": "card.pow.gay",
+  "engines": {
+    "node": ">=22 <23"
+  },
   "private": true,
   "scripts": {
     "build": "nuxt build",
