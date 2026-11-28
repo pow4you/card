@@ -24,6 +24,7 @@ links:
   docs: https://…
   pdf: /papers/thesis.pdf       # → PDF button + inline viewer
 order: 3                        # position on the page (lower comes first)
+hot: 1                          # also show it in the landing page's Hotlist, in this order
 spotlight: true                 # star on the card
 draft: true                     # only visible in `pnpm dev`, left out of the build
 ---
@@ -57,5 +58,6 @@ Files:
 | Navigation | `app.config.ts` |
 | About page: how I work, experience, education, skills, contact | `conf/about.js` |
 | Upstream open-source contributions | `conf/contributions.js` |
-| Socials and links | `conf/links.js` |
+| Socials (landing page) | `conf/links.js` |
+| GitHub numbers (landing page) | fetched at build time by `server/api/github.get.ts` |
 | Names and pronouns | `conf/pronouns.js` |

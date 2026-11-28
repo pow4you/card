@@ -1,189 +1,142 @@
 <template>
 
-	<SectionCard CardIcon="ph:house-bold" CardTitle="Home" id="Home">
-    <div class="p-4">
-      <section>
-        <h1 class="text-center pb-4">
-          <Icon class="mx-.5" name="ph:sparkle"></Icon>
-          Hi_ I'm Lea
-          <Icon class="mx-.5" name="ph:sparkle"></Icon>         
-        </h1>
-        <p class="text-center text-lg max-sm:text-base"><Icon name="ph:caret-double-right-bold"></Icon> Full-Stack Developer / Quantum Engineer</p>
-        <p class="text-center text-lg max-sm:text-base"><Icon name="ph:caret-double-right-bold"></Icon> Vue <Icon name="file-icons:vue"></Icon>, React <Icon name="simple-icons:react"></Icon>, Tailwind <Icon name="simple-icons:tailwindcss"></Icon>, Qiskit <Icon name="simple-icons:qiskit"></Icon></p>
+  <SectionCard CardIcon="ph:house-bold" CardTitle="Home" id="Home">
+    <div class="p-4 max-sm:p-3 gap-4 grid grid-cols-12 auto-rows-auto">
 
-      </section>
-    </div>
-      
-  </SectionCard>
-  
-  <SectionCard CardIcon="ph:sparkle-bold" CardTitle="Pronounce" id="Pronouns">
-      <div class="p-4 gap-2 grid grid-cols-12 auto-rows-auto ">
-        
-        <section 
-          class="flex flex-col col-span-4 transition-all gap-1 max-sm:hidden "
-        >
-          <h1 class="text-center">What's a Lea?</h1>
-          
-          <nuxt-img src="/assets/images/tis_a_pow.webp" alt="this ia a pow">
-            <SectionPronounsPrideflag
-              class="h-5"
-              flag="lesbian"
-            ></SectionPronounsPrideflag>          
-          </nuxt-img>
-          
-          <p class="text-justify  sm:pr-2">
-            
-          </p>
-          
+      <section class="flex flex-col col-span-4 gap-1 max-sm:hidden">
+        <nuxt-img src="/assets/images/tis_a_pow.webp" alt="this ia a pow">
           <SectionPronounsPrideflag
             class="h-5"
-            flag="trans"
+            flag="lesbian"
           ></SectionPronounsPrideflag>
-          
-        </section>
-        <section class="col-span-8 transition-all pb-4 max-sm:col-span-12">
-          <div
-            v-for="(section, i) in pronouns"
-            :key="i"
-            class="
-              flex flex-col gap-2 max-sm:gap-1 py-2
-            "
-          >
-          
-            <h2 class="text-center">
-              <Icon class="-mt-1 mr-1" :name="section.icon"></Icon>{{ useCapitalize(section.name) }}
-            </h2>
-            
-            <ul class="grid auto-cols-auto grid-flow-row-dense max-lg:grid-cols-2 grid-cols-3 gap-2.5 max-sm:gap-1.5 text-sm max-sm:text-xs px-1.5">
-              <SectionPronounsListblock
-                v-for="(items, heading) in section.items"
-                :key="heading"
-                :heading="heading"
-                :items="items"
-              ></SectionPronounsListblock>
-            </ul>
-          </div>
-        </section>
-      </div>
-    </SectionCard>
+        </nuxt-img>
 
-  <SectionCard CardIcon="ph:heart-bold" CardTitle="Socials and Links" id="Socials">
-      <div class="p-4 gap-2 grid grid-cols-12 auto-rows-auto max-sm:gap-1">
-        <ClientOnly>
-          <SectionSocialLarge
-            class="max-md:col-span-12 col-span-6 max-md:[&:not(:first-of-type)]:hidden"
-            
-            v-for="(showcase, index) in useSampleSize(showcaseList,2)"
-            :key="index"
-            
-            :link="showcase.link"
-            :img="showcase.img"
-            :user="showcase.user"
-            :name="showcase.name"
-            :platform="showcase.platform"
-            :icon="showcase.icon"
-            :description="showcase.description"
-          ></SectionSocialLarge>
-        </ClientOnly>
-        <section class="col-span-4 col-start-1 max-sm:col-span-12 transition-all py-4 max-sm:py-2 max-sm:pb-0">
-          <h1 class="text-center">Socials</h1>
-          <p class="text-justify  sm:pr-2">
-            This is my list of social media links. Basically everywhere I have an account that may be active or inactive, as well as Project pages I've been working on. 
-          </p>
-          <br />
-          
-          
-        
-          
-          
-          <div class="
-            max-sm:hidden
-            grid place-items-stretch gap-2
-            overflow-hidden 
-            mb-4
-          ">
-            <h2 class="text-center ">Spotlight</h2>
-            I'd really appreciate you supporting my FFS Fund. Every bit counts :)
-            <NuxtLink 
-              class="
-              text-center
-                p-2 font-extrabold cursor-pointer
-                transition duration-300 ease-in-out 
-                pink-hover
-                border-white border-solid border-2 rounded-lg" 
-              to="https://gofund.me/d53ecd05"
-            > 
-              <Icon class="-mt-1" name="uil:medical" />  
-              FFS Fund
-            </NuxtLink>
+        <SectionPronounsPrideflag
+          class="h-5"
+          flag="trans"
+        ></SectionPronounsPrideflag>
+      </section>
 
+      <section class="col-span-8 max-sm:col-span-12 flex flex-col gap-2">
+        <div>
+          <h1 class="text-center pb-3">
+            <Icon class="mx-.5" name="ph:sparkle"></Icon>
+            Hi_ I'm Lea
+            <Icon class="mx-.5" name="ph:sparkle"></Icon>
+          </h1>
+          <p class="text-center text-lg max-sm:text-base"><Icon name="ph:caret-double-right-bold"></Icon> Software engineer for embedded, full-stack and scientific software</p>
+          <p class="text-center text-lg max-sm:text-base"><Icon name="ph:caret-double-right-bold"></Icon> C++ <Icon name="simple-icons:cplusplus"></Icon>, Python <Icon name="simple-icons:python"></Icon>, Java <Icon name="simple-icons:openjdk"></Icon>, Vue <Icon name="simple-icons:vuedotjs"></Icon>, Qt <Icon name="simple-icons:qt"></Icon></p>
+        </div>
 
-            <AppLinkCard CardLink="" CardTitle="Cosplay" CardIcon="game-icons:crystal-growth" >
-              <NuxtImg 
-                src="/assets/images/cosplay/Reki_1.jpg"
-              ></NuxtImg>
-            </AppLinkCard >
-          </div>
-
-          
-            
-
-        </section>
-        
-        <section class="col-span-8 col-start-5 max-sm:col-span-12 max-sm:col-start-1 transition-all py-2 max-sm:py-0 max-sm:-mt-5">
-          <div 
-          v-for="(section, i) in links"
+        <div
+          v-for="(section, i) in pronouns"
           :key="i"
-          
-          class="
-            
-            flex flex-col gap-2 py-2 xl:grid xl:grid-cols-2 max-sm:py-2
-          ">
-            <h2 class="text-center col-span-2"> 
-              <Icon class="-mt-1 mr-1" :name="section.icon"></Icon>{{ useCapitalize(section.name) }}
-            </h2>
-            
-            <SectionSocialSmall
-              class="xl:even:last-of-type:col-span-2"
-            
-              v-for="(data, i) in section.items"
-              :key="i"
-              
-              :link="data.link"
-              :img="data.img"
-              :user="data.user? data.user : data.description"
-              :name="data.name"
-              :platform="data.platform"
-              :icon="data.icon"
-              
-            >
-            </SectionSocialSmall>
-            
-          </div>
-        </section>
+          class="flex flex-col gap-2 max-sm:gap-1 pt-2"
+        >
+          <h2 class="text-center">
+            <Icon class="-mt-1 mr-1" :name="section.icon"></Icon>{{ useCapitalize(section.name) }}
+          </h2>
+          <ul class="grid auto-cols-auto grid-flow-row-dense max-lg:grid-cols-2 grid-cols-3 gap-2.5 max-sm:gap-1.5 text-sm max-sm:text-xs px-1.5">
+            <SectionPronounsListblock
+              v-for="(items, heading) in section.items"
+              :key="heading"
+              :heading="heading"
+              :items="items"
+            ></SectionPronounsListblock>
+          </ul>
+        </div>
+
+        <AppMoreLink to="/about/" class="mt-2">More about me</AppMoreLink>
+      </section>
+    </div>
+  </SectionCard>
+
+  <SectionCard CardIcon="ph:heart-bold" CardTitle="Socials" id="Socials">
+    <div class="p-4 max-sm:p-3 gap-4 max-sm:gap-3 grid grid-cols-12">
+      <section class="col-span-4 max-md:col-span-12 flex flex-col gap-3">
+        <h1 class="text-center">Socials</h1>
+        <p class="text-justify sm:pr-2">
+          Code goes to GitHub, cosplay to Instagram, and the art I made at TGM lives on YouTube.
+          That's everywhere I post. Projects and research have their own pages.
+        </p>
+        <AppLinkCard
+          class="max-md:hidden"
+          CardLink="https://instagram.com/powcosplay"
+          CardTitle="Cosplay"
+          CardIcon="game-icons:crystal-growth"
+        >
+          <NuxtImg src="/assets/images/cosplay/Reki_1.jpg" alt="One of my cosplays"></NuxtImg>
+        </AppLinkCard>
+      </section>
+
+      <div class="col-span-8 max-md:col-span-12 flex flex-col gap-3">
+        <ul class="flex flex-col gap-2">
+          <SectionSocialLarge
+            v-for="account in accounts"
+            :key="account.platform"
+            :link="account.link"
+            :img="account.img"
+            :user="account.user"
+            :name="account.name"
+            :platform="account.platform"
+            :icon="account.icon"
+            :description="account.description"
+          />
+        </ul>
+        <AppMoreLink to="/about/#Contact" icon="ph:envelope-simple">Get in touch</AppMoreLink>
       </div>
-      
-    </SectionCard>
-    
-    
-    
-    
+    </div>
+  </SectionCard>
+
+  <SectionCard v-if="github" CardIcon="fa6-brands:github" CardTitle="GitHub" id="GitHub">
+    <div class="p-4 max-sm:p-3 flex flex-col gap-3">
+      <SectionGithubStats :stats="github" :pypi-packages="pypiPackages ?? 0" />
+      <AppMoreLink :to="`${github.url}?tab=repositories`">All repositories</AppMoreLink>
+    </div>
+  </SectionCard>
+
+  <SectionCard CardIcon="ph:fire-bold" CardTitle="Hotlist" id="Hotlist">
+    <div class="p-4 max-sm:p-3 flex flex-col gap-3">
+      <p class="text-center text-lg max-sm:text-base">
+        What I'm working on right now.
+      </p>
+      <ul class="grid gap-3 lg:grid-cols-2">
+        <SectionEntryCard
+          v-for="doc in hotlist"
+          :key="doc._path"
+          :doc="doc"
+          :anchor="useEntryAnchor(doc)"
+          base="/projects/"
+        />
+      </ul>
+      <AppMoreLink to="/projects/">All projects</AppMoreLink>
+    </div>
+  </SectionCard>
+
 </template>
 
 <script lang="ts" setup>
-
-
   const appConfig = useAppConfig();
-  const {links, pronouns} = appConfig;
-  
-  const showcaseList = links.flatMap(section => section.items).filter(item => item.spotlight);
-  
+  const { links, pronouns } = appConfig;
+
+  const accounts = links.flatMap(section => section.items);
+
+  // Projects with a "hot:" number in their frontmatter, in that order
+  const { data: hotlist } = await useAsyncData("hotlist", () =>
+    queryContent("projects").where({ hot: { $exists: true } }).sort({ hot: 1, $numeric: true }).find()
+  );
+
+  // Distinct PyPI packages linked from project entries
+  const { data: pypiPackages } = await useAsyncData("pypi-packages", async () => {
+    const docs = await queryContent("projects").only(["links"]).find();
+    const urls = docs
+      .flatMap(d => [d.links?.dist].flat())
+      .filter(Boolean)
+      .map(v => (typeof v === "string" ? v : v.url))
+      .filter(url => url.includes("pypi.org"));
+    return new Set(urls).size;
+  });
+
+  // Snapshot from the GitHub API, taken at build time (server/api/github.get.ts)
+  const { data: github } = await useFetch("/api/github");
 </script>
-
-
-
-<style>
-
-
-
-</style>
