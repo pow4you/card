@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "card-dev",
+      "runtimeExecutable": "C:\\Users\\morpl\\AppData\\Roaming\\JetBrains\\WebStorm2026.2\\node\\versions\\24.22.1\\node.exe",
+      "runtimeArgs": ["node_modules/nuxi/bin/nuxi.mjs", "dev", "--port", "3000"],
+      "port": 3000
+    }
+  ]
+}

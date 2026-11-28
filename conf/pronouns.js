@@ -11,9 +11,6 @@ export default
                 "Powowo",
                 "Lea Houston",
                 "Nghariad"
-            ],
-            "For fun": [
-                "Vrizzy"
             ]
         }
     },

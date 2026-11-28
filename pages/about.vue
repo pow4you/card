@@ -1,117 +1,129 @@
 <template>
   <AppBonusbar class="mt-3" :links='[
     {name: "Introduction", icon:"ph:shooting-star", url: "/about/"},
-    {name: "Interests", icon:"ph:potted-plant", url: "/about/#Interests"},
+    {name: "How I work", icon:"ph:compass-tool", url: "/about/#Workstyle"},
+    {name: "Experience", icon:"ph:briefcase", url: "/about/#Experience"},
+    {name: "Education", icon:"ph:graduation-cap", url: "/about/#Education"},
     {name: "Skills", icon:"ph:planet", url: "/about/#Skills"},
-    {name: "Projects", icon:"ph:rocket-launch", url: "/about/#Projects"},
     {name: "Contact", icon:"ph:seal-check", url: "/about/#Contact"},
   ]' />
-  
+
   <SectionCard CardIcon="ph:shooting-star-bold" CardTitle="Introduction" id="Introduction">
-    <div class="p-4">
+    <div class="p-4 max-sm:p-3 flex flex-col gap-3">
       <section>
-        <h1 class="text-center pb-4">
+        <h1 class="text-center pb-1">
           <Icon class="mx-.5" name="ph:sparkle"></Icon>
-          Who is Lea?
-          <Icon class="mx-.5" name="ph:sparkle"></Icon> 
+          Lea Zeilinger
+          <Icon class="mx-.5" name="ph:sparkle"></Icon>
         </h1>
-        <p class="p-1 grid place-content-center gap-3">
-          As a passionate quantum engineer, security specialist and web developer, I love exploring the unknown. 
-          In this world of technology, I see myself as someone who brings the non-existent into reality, creating the digital realms with a flair for innovation.
-
-          <div class="pl-3 flex items-stretch gap-3">
-            <span>
-              👀
-            </span> 
-            <span>
-              I am particularly interested in quantum computing and its potential to revolutionize our digital landscape. My fascination doesn't stop there; The challenge of protecting our digital frontiers from new threats captivates me equally.
-            </span>
-          </div>
-
-          <div class="pl-4 flex items-stretch gap-3">
-            <span>
-              🌱
-            </span> 
-            <span>
-              Currently, I am diving deep into the world of quantum technology, focusing on embedded software and quantum cryptography . The challenge of working with what is essentially the fabric of reality excites me, as it is an area that is full of possibility.
-            </span>
-          </div>
-
-          <div class="pl-4 flex items-stretch gap-3">
-            <span>
-              💞️
-            </span> 
-            <span>
-              I’m looking to collaborate on projects that push the boundaries of quantum computing and cybersecurity. I'm eager to join forces with like-minded innovators, whether it's developing cutting-edge quantum algorithms, or designing robust security systems.
-            </span>
-          </div>
-
-          I constantly seek to unveil and master the secrets of technology and use them to forge new paths. Let's connect and transform the 'nothingness' into something extraordinary!
+        <p class="text-center text-lg max-sm:text-base">
+          Software engineer for embedded, full-stack and scientific software
         </p>
       </section>
-    </div>
-      
-  </SectionCard>
-  
-  <!-- SectionCard CardIcon="ph:potted-plant-bold" CardTitle="Interests" id="Interests">
-    <div class="p-4">
-      <section>
-        <h1 class="pt-3">Dev Diaries</h1>
-        <p class="p-1">Web dev is my battleground and my playground. I take those cryptic lines of code and bend them to my will (usually). Sometimes it's a smooth sail; other times, it's like herding cats in a code editor. But the thrill of making something out of nothing? Absolutely worth it!</p>
 
-        <h2 class="pt-1">Quantum Quirks</h2>
-        <p class="p-1">Quantum tech is like the rebellious teen of the tech world - unpredictable but fascinating. Tinkering with quantum algorithms is like solving a puzzle designed by a mad scientist. It's tough, but hey, I eat tough for breakfast (with a side of quantum entanglement).</p>
-        
-        
-        <h1 class="mt-6">Cosplay Chronicles</h1>
-        <p class="p-1">Let's talk about my cosplay triad - Angel Devil, Makima, and Vriska. Each one is a labor of love and a dash of chaos. Angel Devil has me sprouting wings and attitude, while Makima brings out a fierce leader vibe. And Vriska? She's my starry-eyed, mischievous side taking the stage.</p>
-        <p class="p-1">In the cosplay universe, I'm a shape-shifter. With every stitch and swipe of eyeliner, I'm not just putting on a costume; I'm embodying a story. It's not just dress-up; it's about breathing life into characters, and let's be real – it’s an excuse to use my coding skills for cool LED effects in my outfits!</p>
-        <p class="p-1">Conventions are my catwalks, where I strut my stuff and meet my tribe. It's a world where we celebrate the odd, the fantastic, and the fandom. The energy is electric, the creativity is off the charts, and the support is heartwarming. We're all a bit bonkers here, and it's beautiful.</p>
+      <div class="flex flex-wrap justify-center gap-1.5">
+        <AppTag icon="ph:map-pin">Vienna, Austria</AppTag>
+        <AppTag icon="ph:tag">she/her</AppTag>
+        <AppTag icon="ph:translate">German (native) · English (fluent)</AppTag>
+        <AppTag icon="ph:briefcase">Open to new roles</AppTag>
+      </div>
 
-        <h2 class="pt-3">Vrizzy</h2>
-        <p class="p-1">Homestuck? More like Home-love! I'm all about those quirky characters and wild plot twists. It's a world where I can be as weird as I want, and nobody bats an eye. Plus, who doesn't love a good meme-fest wrapped in an epic saga?</p>
-        
+      <section class="flex flex-col gap-2 max-w-3xl mx-auto">
+        <p>
+          I write software that has to hold up against real measurements. At qtlabs I worked on the
+          pointing, acquisition and tracking system for ESA's QKDSat and on ground-station software for
+          NASA's Psyche mission. My bachelor thesis keeps a 14 km free-space quantum link aligned at
+          thousands of frames per second.
+        </p>
+        <p>
+          In my own time I build open-source Python libraries, like a broker-less messaging layer and clean
+          APIs around research code, plus web apps such as this site. I studied Computer Science at
+          FH Technikum Wien (BSc with distinction, specialising in quantum security), after the IT HTL at
+          TGM with a focus on cybersecurity.
+        </p>
+        <p>
+          The things that interest me most right now are quantum communication and cryptography,
+          distributed systems without a central broker, computer vision, and making research code usable
+          for everyone else. I'm looking for a team where software meets hardware, measurements or
+          research, and where reliability matters.
+        </p>
+        <p class="text-sm">
+          Away from the keyboard: cosplay and making music.
+        </p>
       </section>
+
+      <nav class="flex flex-wrap justify-center gap-2 pt-1">
+        <NuxtLink to="/projects/" class="rounded-lg pink-hover transition-colors">
+          <AppTag icon="ph:rocket-launch">Projects</AppTag>
+        </NuxtLink>
+        <NuxtLink to="/research/" class="rounded-lg pink-hover transition-colors">
+          <AppTag icon="ph:flask">Research</AppTag>
+        </NuxtLink>
+        <NuxtLink to="/about/#Contact" class="rounded-lg pink-hover transition-colors">
+          <AppTag icon="ph:envelope-simple">Get in touch</AppTag>
+        </NuxtLink>
+      </nav>
     </div>
-      
-  </>
-  
+  </SectionCard>
+
+  <SectionCard CardIcon="ph:compass-tool-bold" CardTitle="How I work" id="Workstyle">
+    <div class="p-4 max-sm:p-3">
+      <ul class="grid gap-3 md:grid-cols-2">
+        <SectionAboutPoint v-for="point in about.workstyle" :key="point.title" :point="point" />
+      </ul>
+    </div>
+  </SectionCard>
+
+  <SectionCard CardIcon="ph:briefcase-bold" CardTitle="Experience" id="Experience">
+    <div class="p-4 max-sm:p-3">
+      <SectionAboutTimeline :items="about.experience" />
+    </div>
+  </SectionCard>
+
+  <SectionCard CardIcon="ph:graduation-cap-bold" CardTitle="Education" id="Education">
+    <div class="p-4 max-sm:p-3">
+      <SectionAboutTimeline :items="about.education" />
+    </div>
+  </SectionCard>
+
   <SectionCard CardIcon="ph:planet-bold" CardTitle="Skills" id="Skills">
-    <div class="p-4">
-      <section>
-        <h2 class="">Technical Expertise</h2>
-        <p class="">From Java to Python, VUE to React, I've got a wide range of skills to build robust and user-friendly web applications. I'm also adept at navigating databases with SQL and crafting RESTful services.</p>
-      </section>
+    <div class="p-4 max-sm:p-3">
+      <ul class="grid grid-cols-4 max-xl:grid-cols-3 max-lg:grid-cols-2 gap-2.5 max-sm:gap-1.5 text-sm max-sm:text-xs">
+        <SectionPronounsListblock
+          v-for="(items, heading) in about.skills"
+          :key="heading"
+          :heading="heading"
+          :items="items"
+        />
+      </ul>
     </div>
-      
   </SectionCard>
-  
-  <SectionCard CardIcon="ph:rocket-launch-bold" CardTitle="Projects" id="Projects">
-    <div class="p-4">
-      <section>
-        <h2 class="">What I'm Working On</h2>
-        <p class="">Currently, I'm refining a 'Coming Soon' page that hints at the future of my online presence, and developing an innovative 'Animal Certificate Dev Page' as part of a dynamic university project.</p>
-      </section>
+
+  <SectionCard CardIcon="ph:seal-check-bold" CardTitle="Get in touch" id="Contact">
+    <div class="p-4 max-sm:p-3 flex flex-col gap-3">
+      <p class="text-center">
+        Email is the quickest way to reach me. I'm happy to send my CV or more of my work on request.
+      </p>
+      <ul class="grid gap-2 md:grid-cols-3">
+        <SectionSocialSmall
+          v-for="c in about.contact"
+          :key="c.platform"
+          :link="c.link"
+          :user="c.user"
+          :name="c.name"
+          :platform="c.platform"
+          :icon="c.icon"
+        />
+      </ul>
     </div>
-      
   </SectionCard>
-  
-  <SectionCard CardIcon="ph:seal-check-bold" CardTitle="Get in Touch?" id="Contact">
-    <div class="p-4">
-      <section>
-        <p class="">Got questions or want to collaborate? Reach out at [contact@pow.gay]. Let's create something amazing together!</p>
-      </section>
-    </div>
-      
-  </SectionCard !-->
 </template>
 
 <script lang="ts" setup>
-  
-  
+  const { about } = useAppConfig();
+
+  useHead({ title: "About · Lea" });
 </script>
-
-
 
 <style scoped lang="postcss">
 *{

@@ -19,6 +19,8 @@
       :key="link.path"
       :to="link.path"
       :active-class="$route.fullPath == link.path ? 'font-bold' : '' "
+      :title="link.title"
+      :aria-label="link.title"
       class="
         row-start-1 row-span-1
         col-start-auto col-span-1
@@ -34,9 +36,11 @@
       "
     >
       
-      <Icon class="aspect-square vertical-align-middle h-full"  
+      <Icon class="aspect-square vertical-align-middle h-full"
         :name="$route.fullPath == link.path ? link.active_icon : link.icon"
-      /> {{ link.title }}
+      />
+      <!-- On phones only the current page keeps its label, so all tabs fit in one row -->
+      <span :class="$route.fullPath == link.path ? '' : 'max-sm:hidden'">{{ link.title }}</span>
     </NuxtLink>
   </div>
 </template>

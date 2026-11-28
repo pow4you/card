@@ -107,5 +107,97 @@ h3{
 }
 
 p{
-    @apply  max-sm:text-sm text-justify 
+    @apply  max-sm:text-sm text-justify
+}
+
+/* ---------- Link rows that wrap (inside entry windows) ---------- */
+
+/* Every button in a row grows so the row's buttons share its width equally,
+   with centred text. basis-0 + min-w-max: wrap by content, then split the row evenly. */
+.entry-links-grow {
+    /* pull the outer right/bottom lines under the frame (its overflow is hidden) */
+    @apply -mr-px -mb-px;
+}
+.entry-links-grow > a,
+.entry-links-grow > button {
+    @apply flex-1 basis-0 min-w-max justify-center whitespace-nowrap border-b;
+}
+
+/* ---------- Markdown entries (content/projects, content/research) ---------- */
+
+.entry-prose {
+    @apply flex flex-col gap-3 text-sm tracking-normal;
+}
+
+.entry-prose > h2 {
+    /* Diary entries: "## 2026-11-06 · What happened" */
+    @apply
+    text-left text-base font-bold tracking-wide
+    mt-3 px-3 py-1.5 pb-1.5
+    bg-periwinkle rounded-lg
+    border-white border-solid border-2
+    drop-shadow-md;
+}
+.entry-prose > h2::before {
+    content: "✦ ";
+    @apply text-pink-500;
+}
+
+.entry-prose h3 {
+    @apply text-left text-base font-bold pb-0 mt-1;
+}
+
+.entry-prose > h2 + p,
+.entry-prose > h2 + ul {
+    @apply -mt-1;
+}
+
+.entry-prose ul {
+    @apply list-disc pl-6 flex flex-col gap-1;
+}
+.entry-prose ol {
+    @apply list-decimal pl-6 flex flex-col gap-1;
+}
+
+.entry-prose a {
+    @apply underline decoration-pink-400 decoration-2 underline-offset-2 hover:bg-pink-300/25 rounded-sm transition-colors;
+}
+
+.entry-prose code {
+    @apply font-argon text-xs px-1 py-0.5 rounded bg-white/30;
+}
+.entry-prose pre {
+    @apply font-argon text-xs p-3 rounded-lg frosted-glass border-white border-solid border overflow-x-auto;
+}
+.entry-prose pre code {
+    @apply p-0 bg-transparent;
+}
+
+.entry-prose blockquote {
+    @apply border-l-4 border-pink-300 pl-3 italic;
+}
+
+.entry-prose table {
+    @apply text-xs w-full border-collapse frosted-glass rounded-lg overflow-hidden;
+}
+.entry-prose th {
+    @apply bg-periwinkle text-left;
+}
+.entry-prose th, .entry-prose td {
+    @apply px-2 py-1 border border-white;
+}
+
+.entry-figure {
+    @apply flex flex-col items-center gap-1 my-2;
+}
+.entry-figure img {
+    @apply max-w-full max-h-[32rem] w-auto rounded-lg border-white border-solid border-2 drop-shadow-md;
+}
+.entry-caption {
+    @apply text-xs italic text-center;
+}
+
+/* Several images in one paragraph sit side by side */
+.entry-prose p:has(> .entry-figure + .entry-figure) {
+    @apply flex flex-wrap justify-center gap-3;
 }
