@@ -11,7 +11,7 @@ links:
 order: 13
 ---
 
-The design is my own: frosted-glass windows on a warm background, each one collapsible like a little desktop app. All content lives in plain data and Markdown files. Every project and thesis on this site is one Markdown file in `content/`, so adding a diary entry means writing a few lines of text, not touching components.
+The design is my own: layered windows on a warm background under a frosted-glass navbar, each one collapsible like a little desktop app. All content lives in plain data and Markdown files. Every project and thesis on this site is one Markdown file in `content/`, so adding a diary entry means writing a few lines of text, not touching components.
 
 ## 2023-09-19 · First version
 
@@ -24,3 +24,12 @@ New layout, mobile fixes, analytics, refreshed links.
 ## 2026-11-28 · Rebuilt as a showcase
 
 Added the Projects and Research pages. Each entry gets an overview card that links straight to its source, distribution and showcase, plus its own window with notes and images.
+
+## 2026-11-29 · Fixes from a three-person test
+
+Three people tested the site. This round fixes what came up:
+
+- **Slow on weak devices.** Every window used blur and transparency. They're now flat colours, each pre-mixed to match the old look, and only the navbar keeps real glass.
+- **Stuck hover on phones.** A tap counted as a hover and stayed highlighted. Hover effects now only apply with a mouse.
+- **Section links.** Every page gets an "On this page" row in the navbar, read from its windows, with the current section underlined. It replaces the About page's floating link bar, which took three rows on a phone.
+- **Smaller things.** The "go further" links match the navbar tabs, two older YouTube channels are back under Socials, Recently pushed shows full descriptions, and the GitHub numbers include my older account, Morplson.
