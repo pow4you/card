@@ -2,7 +2,7 @@
   <li
     class="
       flex flex-col
-      drop-shadow-md frosted-glass rounded-lg
+      shadow-card surface rounded-lg
       border-white border-solid border-2
       overflow-hidden
     "

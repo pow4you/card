@@ -3,7 +3,7 @@
     class="
       flex items-stretch
 
-      drop-shadow-md frosted-glass rounded-lg
+      shadow-card surface rounded-lg
       border-white border-solid border-2
       overflow-hidden
     ">
@@ -17,7 +17,7 @@
 
         border-r border-white border-solid '>
       <Icon
-        class="overflow-visible h-full w-full p-1.5 aspect-square frosted-glass self-center rounded-full border-2 border-white"
+        class="overflow-visible h-full w-full p-1.5 aspect-square surface self-center rounded-full border-2 border-white"
         size="5rem"
         :name="kind.icon"
       />

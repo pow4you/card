@@ -1,8 +1,10 @@
 // GitHub numbers for the landing page, read from the public GitHub API.
 // `pnpm generate` prerenders this route, so the static site carries a snapshot from build
 // time and visitors never hit the API. Set GITHUB_TOKEN to raise the rate limit in CI.
+//
+// Counts all my accounts together: the current one first, then older ones.
 
-const USER = "pow4you";
+const USERS = ["pow4you", "Morplson"];
 
 type Repo = {
   name: string;
@@ -14,6 +16,18 @@ type Repo = {
   stargazers_count: number;
   pushed_at: string;
 };
+type Profile = { login: string; html_url: string; followers: number; created_at: string };
+
+// GitHub lists at most 100 items per page: keep reading until a page comes back short
+async function all<T>(url: string, headers: Record<string, string>): Promise<T[]> {
+  const out: T[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const batch = await $fetch<T[]>(`${url}${url.includes("?") ? "&" : "?"}per_page=100&page=${page}`, { headers });
+    out.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return out;
+}
 
 export default cachedEventHandler(
   async () => {
@@ -24,15 +38,18 @@ export default cachedEventHandler(
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
     try {
-      const [profile, repos] = await Promise.all([
-        $fetch<{ html_url: string; followers: number; created_at: string }>(
-          `https://api.github.com/users/${USER}`, { headers }
-        ),
-        $fetch<Repo[]>(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, { headers }),
-      ]);
+      const accounts = await Promise.all(USERS.map(async (user) => {
+        const [profile, repos, followers] = await Promise.all([
+          $fetch<Profile>(`https://api.github.com/users/${user}`, { headers }),
+          all<Repo>(`https://api.github.com/users/${user}/repos?sort=pushed`, headers),
+          all<{ login: string }>(`https://api.github.com/users/${user}/followers`, headers),
+        ]);
+        // Own work only: forks and the profile-config repo (named like the account) don't count
+        const own = repos.filter(r => !r.fork && r.name.toLowerCase() !== user.toLowerCase());
+        return { user, profile, own, followers: followers.map(f => f.login) };
+      }));
 
-      // Own work only: forks and the profile-config repo don't count
-      const own = repos.filter(r => !r.fork && r.name !== USER);
+      const own = accounts.flatMap(a => a.own);
 
       const byLanguage = new Map<string, number>();
       for (const r of own) if (r.language) byLanguage.set(r.language, (byLanguage.get(r.language) ?? 0) + 1);
@@ -40,20 +57,37 @@ export default cachedEventHandler(
         .map(([name, repos]) => ({ name, repos }))
         .sort((a, b) => b.repos - a.repos || a.name.localeCompare(b.name));
 
-      return {
-        user: USER,
-        url: profile.html_url,
-        since: profile.created_at,
-        followers: profile.followers,
-        repos: own.length,
-        stars: own.reduce((sum, r) => sum + r.stargazers_count, 0),
-        languages,
-        recent: own.slice(0, 4).map(r => ({
+      // Someone following more than one of my accounts counts once
+      const followers = new Set(accounts.flatMap(a => a.followers)).size;
+
+      const since = accounts.map(a => a.profile.created_at).sort()[0];
+
+      const recent = [...own]
+        .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
+        .slice(0, 4)
+        .map(r => ({
           name: r.name,
           url: r.html_url,
           description: r.description,
           language: r.language,
           pushedAt: r.pushed_at,
+        }));
+
+      return {
+        user: USERS[0],
+        url: accounts[0].profile.html_url,
+        since,
+        followers,
+        repos: own.length,
+        stars: own.reduce((sum, r) => sum + r.stargazers_count, 0),
+        languages,
+        recent,
+        // Per account, for the links and the footnote under the numbers
+        accounts: accounts.map(a => ({
+          user: a.profile.login,
+          url: a.profile.html_url,
+          since: a.profile.created_at,
+          repos: a.own.length,
         })),
         fetchedAt: new Date().toISOString(),
       };
@@ -62,5 +96,5 @@ export default cachedEventHandler(
       return null;
     }
   },
-  { name: "github-stats", maxAge: 60 * 60, getKey: () => USER }
+  { name: "github-stats", maxAge: 60 * 60, getKey: () => USERS.join(",") }
 );

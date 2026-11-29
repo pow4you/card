@@ -10,7 +10,7 @@
           flex-[1_1_7rem]
           flex flex-col items-center gap-0.5
           px-2 py-3 max-sm:py-2
-          drop-shadow-md frosted-glass rounded-lg
+          shadow-card surface rounded-lg
           border-white border-solid border-2
         "
       >
@@ -22,11 +22,13 @@
 
     <div class="grid gap-3 lg:grid-cols-2">
       <!-- Languages: one series, so one colour; values written next to the bars -->
-      <section class="drop-shadow-md frosted-glass rounded-lg border-white border-solid border-2 overflow-hidden">
+      <!-- Both boxes share a row and stretch to the taller one; their lists spread out to
+           fill it, so neither ends in an empty strip -->
+      <section class="flex flex-col shadow-card surface rounded-lg border-white border-solid border-2 overflow-hidden">
         <h3 class="px-3 py-1.5 bg-periwinkle border-b border-white text-left text-base font-bold pb-1.5">
           <Icon class="-mt-0.5" name="ph:code" /> Languages, by repository
         </h3>
-        <ul class="flex flex-col gap-2 p-3 text-sm">
+        <ul class="flex-1 flex flex-col justify-evenly gap-2 p-3 text-sm">
           <li
             v-for="l in languages"
             :key="l.name"
@@ -46,18 +48,19 @@
       </section>
 
       <!-- Recently pushed repositories -->
-      <section class="drop-shadow-md frosted-glass rounded-lg border-white border-solid border-2 overflow-hidden">
+      <section class="flex flex-col shadow-card surface rounded-lg border-white border-solid border-2 overflow-hidden">
         <h3 class="px-3 py-1.5 bg-periwinkle border-b border-white text-left text-base font-bold pb-1.5">
           <Icon class="-mt-0.5" name="ph:clock-counter-clockwise" /> Recently pushed
         </h3>
-        <ul class="flex flex-col">
-          <li v-for="r in stats.recent" :key="r.name" class="border-b border-white last:border-b-0">
-            <NuxtLink :to="r.url" external class="flex flex-col gap-0.5 px-3 py-1.5 pink-hover transition-colors">
+        <!-- Rows share the box's height equally; descriptions wrap (up to 3 lines) -->
+        <ul class="flex-1 flex flex-col">
+          <li v-for="r in stats.recent" :key="r.name" class="flex-1 flex border-b border-white last:border-b-0">
+            <NuxtLink :to="r.url" external class="flex-1 flex flex-col justify-center gap-0.5 px-3 py-1.5 pink-hover transition-colors">
               <span class="flex items-center justify-between gap-2">
                 <span class="font-bold truncate"><Icon class="-mt-0.5" name="fa6-brands:github" /> {{ r.name }}</span>
                 <span class="text-xs whitespace-nowrap">{{ formatDate(r.pushedAt) }}</span>
               </span>
-              <span v-if="r.description" class="text-xs tracking-normal text-left line-clamp-1">{{ r.description }}</span>
+              <span v-if="r.description" class="text-xs tracking-normal text-left line-clamp-3">{{ r.description }}</span>
             </NuxtLink>
           </li>
         </ul>
@@ -65,7 +68,9 @@
     </div>
 
     <p class="text-xs text-center">
-      From the public GitHub API, as of {{ formatDate(stats.fetchedAt) }}. Forks are not counted.
+      From the public GitHub API, as of {{ formatDate(stats.fetchedAt) }}<template v-if="accountList">,
+      counting both my accounts: {{ accountList }}</template>.
+      Forks are not counted<template v-if="accountList">, and someone following both counts once</template>.
     </p>
   </div>
 </template>
@@ -79,10 +84,19 @@
     stars: number;
     languages: { name: string; repos: number }[];
     recent: { name: string; url: string; description: string | null; language: string | null; pushedAt: string }[];
+    accounts?: { user: string; url: string; since: string; repos: number }[];
     fetchedAt: string;
   };
 
   const props = defineProps<{ stats: Stats; pypiPackages?: number }>();
+
+  // "pow4you (since 2023) and Morplson (since 2018)"; empty with a single account
+  const accountList = computed(() => {
+    const a = props.stats.accounts ?? [];
+    if (a.length < 2) return "";
+    const named = a.map(x => `${x.user} (since ${new Date(x.since).getUTCFullYear()})`);
+    return `${named.slice(0, -1).join(", ")} and ${named.at(-1)}`;
+  });
 
   const tiles = computed(() => [
     { label: "Repositories", value: props.stats.repos, icon: "ph:git-branch" },

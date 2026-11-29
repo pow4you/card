@@ -24,11 +24,7 @@ html{
 }
 
 *{
-    @apply scroll-smooth scroll-mt-16 font-telex tracking-tight
-}
-
-.bg-periwinkle {
-    background-color: #dcd6f745;
+    @apply scroll-smooth scroll-mt-24 font-telex tracking-tight
 }
 
 .text-deep-purple {
@@ -55,12 +51,71 @@ html{
 .thulian-button {
     @apply bg-light-thulian-pink
 }
-.thulian-button:hover {
+/* Hover only with a real pointer (see tailwind.config.ts); a tap shows the press instead */
+@media (hover: hover) and (pointer: fine) {
+    .thulian-button:hover {
+        @apply bg-thulian-pink
+    }
+}
+.thulian-button:active {
     @apply bg-thulian-pink
 }
 
+/* Real glass: translucent white over a blurred backdrop. Only the navbar uses it,
+   since it is the one thing content scrolls underneath. */
 .frosted-glass {
     @apply bg-white bg-opacity-10
+}
+
+/* Flat panels, opaque. Each colour is what white at 10% over the layer below used
+   to blend to, worked out once here so the browser never blends at paint time.
+   A panel inside a panel steps one level lighter, like the stacked glass did.
+   Base: page background #ffd0aa. */
+:root {
+    --surface-1: #ffd5b3;
+    --surface-2: #ffd9bb;
+    --surface-3: #ffddc2;
+    --surface-4: #ffe0c8;
+}
+.surface { background-color: var(--surface-1); }
+.surface .surface { background-color: var(--surface-2); }
+.surface .surface .surface { background-color: var(--surface-3); }
+.surface .surface .surface .surface { background-color: var(--surface-4); }
+
+/* "Go further" links at the bottom of a window (AppMoreLink): the navbar tabs' look, flat.
+   Resting: a panel on the SectionCard, which is also what a tab looks like on the navbar.
+   Hover: what a tab turns into (white at 50% over the navbar). */
+:root {
+    --tab-hover: #ffead9;
+}
+.more-link { background-color: var(--surface-2); }
+@media (hover: hover) and (pointer: fine) {
+    .more-link:hover { background-color: var(--tab-hover); }
+}
+
+/* Sideways-scrolling rows (navbar section row on phones) without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Periwinkle header strips, opaque. Was #dcd6f7 at 27% (#dcd6f745); each value is
+   that blended onto what the strip sits on, so it looks the same as before. */
+:root {
+    --periwinkle-0: #f6d2bf; /* on the page */
+    --periwinkle-1: #f6d5c5; /* on surface-1 */
+    --periwinkle-2: #f6d8cb; /* on surface-2 */
+    --periwinkle-3: #f6dbd0; /* on surface-3 */
+}
+.bg-periwinkle { background-color: var(--periwinkle-0); }
+.surface .bg-periwinkle { background-color: var(--periwinkle-1); }
+.surface .surface .bg-periwinkle { background-color: var(--periwinkle-2); }
+.surface .surface .surface .bg-periwinkle { background-color: var(--periwinkle-3); }
+
+/* Same look as Tailwind's drop-shadow-md, drawn as a box-shadow. On opaque panels
+   the two match; drop-shadow is a filter that renders the whole panel offscreen. */
+@layer utilities {
+    .shadow-card {
+        box-shadow: 0 4px 3px rgb(0 0 0 / 0.07), 0 2px 2px rgb(0 0 0 / 0.06);
+    }
 }
 
 .pink-hover {
@@ -134,9 +189,10 @@ p{
     @apply
     text-left text-base font-bold tracking-wide
     mt-3 px-3 py-1.5 pb-1.5
-    bg-periwinkle rounded-lg
+    rounded-lg
     border-white border-solid border-2
-    drop-shadow-md;
+    shadow-card;
+    background-color: var(--periwinkle-1); /* prose sits directly on the SectionCard */
 }
 .entry-prose > h2::before {
     content: "✦ ";
@@ -167,7 +223,8 @@ p{
     @apply font-argon text-xs px-1 py-0.5 rounded bg-white/30;
 }
 .entry-prose pre {
-    @apply font-argon text-xs p-3 rounded-lg frosted-glass border-white border-solid border overflow-x-auto;
+    @apply font-argon text-xs p-3 rounded-lg border-white border-solid border overflow-x-auto;
+    background-color: var(--surface-2); /* a panel on the SectionCard */
 }
 .entry-prose pre code {
     @apply p-0 bg-transparent;
@@ -178,10 +235,12 @@ p{
 }
 
 .entry-prose table {
-    @apply text-xs w-full border-collapse frosted-glass rounded-lg overflow-hidden;
+    @apply text-xs w-full border-collapse rounded-lg overflow-hidden;
+    background-color: var(--surface-2); /* a panel on the SectionCard */
 }
 .entry-prose th {
-    @apply bg-periwinkle text-left;
+    @apply text-left;
+    background-color: var(--periwinkle-2); /* on the table */
 }
 .entry-prose th, .entry-prose td {
     @apply px-2 py-1 border border-white;
@@ -191,7 +250,7 @@ p{
     @apply flex flex-col items-center gap-1 my-2;
 }
 .entry-figure img {
-    @apply max-w-full max-h-[32rem] w-auto rounded-lg border-white border-solid border-2 drop-shadow-md;
+    @apply max-w-full max-h-[32rem] w-auto rounded-lg border-white border-solid border-2 shadow-card;
 }
 .entry-caption {
     @apply text-xs italic text-center;

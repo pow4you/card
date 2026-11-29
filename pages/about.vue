@@ -1,13 +1,4 @@
 <template>
-  <AppBonusbar class="mt-3" :links='[
-    {name: "Introduction", icon:"ph:shooting-star", url: "/about/"},
-    {name: "How I work", icon:"ph:compass-tool", url: "/about/#Workstyle"},
-    {name: "Experience", icon:"ph:briefcase", url: "/about/#Experience"},
-    {name: "Education", icon:"ph:graduation-cap", url: "/about/#Education"},
-    {name: "Skills", icon:"ph:planet", url: "/about/#Skills"},
-    {name: "Contact", icon:"ph:seal-check", url: "/about/#Contact"},
-  ]' />
-
   <SectionCard CardIcon="ph:shooting-star-bold" CardTitle="Introduction" id="Introduction">
     <div class="p-4 max-sm:p-3 flex flex-col gap-3">
       <section>
@@ -53,15 +44,9 @@
       </section>
 
       <nav class="flex flex-wrap justify-center gap-2 pt-1">
-        <NuxtLink to="/projects/" class="rounded-lg pink-hover transition-colors">
-          <AppTag icon="ph:rocket-launch">Projects</AppTag>
-        </NuxtLink>
-        <NuxtLink to="/research/" class="rounded-lg pink-hover transition-colors">
-          <AppTag icon="ph:flask">Research</AppTag>
-        </NuxtLink>
-        <NuxtLink to="/about/#Contact" class="rounded-lg pink-hover transition-colors">
-          <AppTag icon="ph:envelope-simple">Get in touch</AppTag>
-        </NuxtLink>
+        <AppMoreLink to="/projects/" icon="ph:rocket-launch">Projects</AppMoreLink>
+        <AppMoreLink to="/research/" icon="ph:flask">Research</AppMoreLink>
+        <AppMoreLink to="/about/#Contact" icon="ph:envelope-simple">Get in touch</AppMoreLink>
       </nav>
     </div>
   </SectionCard>
@@ -124,9 +109,3 @@
 
   useHead({ title: "About · Lea" });
 </script>
-
-<style scoped lang="postcss">
-*{
-    @apply scroll-smooth scroll-mt-24
-}
-</style>

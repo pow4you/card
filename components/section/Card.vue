@@ -1,8 +1,13 @@
 <template>
-  <div class="
+  <!-- data-section-*: picked up by the navbar's "On this page" row (AppSectionNav),
+       together with the id given to the card -->
+  <div
+    :data-section-title="props.CardTitle"
+    :data-section-icon="props.CardIcon"
+    class="
       max-md:w-11/12 md:w-5/6 lg:w-2/3 h-fit
       flex flex-col
-      rounded-lg frosted-glass shadow-xl
+      rounded-lg surface shadow-xl
       border-purple-100 border
   ">
     <div class="

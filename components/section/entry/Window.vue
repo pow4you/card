@@ -33,21 +33,21 @@
 
       <div
         v-if="hasLinks"
-        class="drop-shadow-md frosted-glass rounded-lg border-white border-solid border-2 overflow-hidden"
+        class="shadow-card surface rounded-lg border-white border-solid border-2 overflow-hidden"
       >
         <SectionEntryLinks :links="doc.links">
           <AppCopyButton v-if="doc.bibtex" :text="doc.bibtex" label="Copy BibTeX" icon="ph:quotes" />
         </SectionEntryLinks>
       </div>
 
-      <section v-if="doc.abstract" class="drop-shadow-md frosted-glass rounded-lg border-white border-solid border-2">
+      <section v-if="doc.abstract" class="shadow-card surface rounded-lg border-white border-solid border-2">
         <h3 class="px-3 py-1.5 bg-periwinkle border-b border-white text-left text-base font-bold">Abstract</h3>
         <p class="p-3 text-sm">{{ doc.abstract }}</p>
       </section>
 
       <details
         v-if="pdf"
-        class="drop-shadow-md frosted-glass rounded-lg border-white border-solid border-2 overflow-hidden"
+        class="shadow-card surface rounded-lg border-white border-solid border-2 overflow-hidden"
       >
         <summary class="px-3 py-1.5 cursor-pointer select-none font-bold pink-hover transition-colors">
           <Icon class="-mt-0.5" name="ph:file-pdf" /> Read the PDF here

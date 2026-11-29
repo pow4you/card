@@ -9,7 +9,7 @@
   </button>
   <pre
     v-if="fallback"
-    class="basis-full text-xs p-2 m-2 rounded frosted-glass border border-white overflow-x-auto select-all font-argon"
+    class="basis-full text-xs p-2 m-2 rounded surface border border-white overflow-x-auto select-all font-argon"
   >{{ text }}</pre>
 </template>
 

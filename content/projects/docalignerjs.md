@@ -9,6 +9,7 @@ license: Apache-2.0
 tags: [JavaScript, ONNX Runtime Web, WebGPU, WebAssembly, Web Workers, Computer vision, TypeScript types]
 links:
   repo: https://github.com/pow4you/DocAlignerJS
+  showcase: https://docalignerjs.vercel.app/
 hot: 1
 order: 4
 ---

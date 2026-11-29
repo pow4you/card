@@ -73,7 +73,7 @@
         <ul class="flex flex-col gap-2">
           <SectionSocialLarge
             v-for="account in accounts"
-            :key="account.platform"
+            :key="account.link"
             :link="account.link"
             :img="account.img"
             :user="account.user"
@@ -91,7 +91,15 @@
   <SectionCard v-if="github" CardIcon="fa6-brands:github" CardTitle="GitHub" id="GitHub">
     <div class="p-4 max-sm:p-3 flex flex-col gap-3">
       <SectionGithubStats :stats="github" :pypi-packages="pypiPackages ?? 0" />
-      <AppMoreLink :to="`${github.url}?tab=repositories`">All repositories</AppMoreLink>
+      <!-- One link per account (current first) -->
+      <nav class="flex flex-wrap justify-center gap-2">
+        <AppMoreLink
+          v-for="a in github.accounts ?? [{ user: github.user, url: github.url }]"
+          :key="a.user"
+          :to="`${a.url}?tab=repositories`"
+          icon="fa6-brands:github"
+        >{{ a.user }} repositories</AppMoreLink>
+      </nav>
     </div>
   </SectionCard>
 

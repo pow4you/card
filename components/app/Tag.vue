@@ -5,7 +5,7 @@
       px-2 py-0.5
       text-xs tracking-normal whitespace-nowrap
 
-      frosted-glass rounded
+      surface rounded
       border-white border-solid border
     "
   >

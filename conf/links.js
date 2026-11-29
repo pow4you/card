@@ -36,6 +36,24 @@ export default
           "description": "The backlog of art I made at TGM, plus some music.",
           "icon": "fa6-brands:youtube"
         },
+        {
+          "platform": "youtube",
+          "name": "Music Archival Project",
+          "user": "@reticenttracks",
+          "link": "https://www.youtube.com/@reticenttracks",
+          "img": null,
+          "description": "Music you didn't know existed, plus an archive of older uploads and TikToks.",
+          "icon": "fa6-brands:youtube"
+        },
+        {
+          "platform": "youtube",
+          "name": "Top of the Reddit",
+          "user": "@topofthereddit",
+          "link": "https://www.youtube.com/@topofthereddit",
+          "img": null,
+          "description": "An older compilation channel: Reddit videos and best-of clips from streamers.",
+          "icon": "fa6-brands:youtube"
+        },
       ]
     },
   ]

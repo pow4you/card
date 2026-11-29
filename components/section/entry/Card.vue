@@ -4,7 +4,7 @@
       flex items-stretch
       w-full h-full
 
-      drop-shadow-md frosted-glass rounded-lg
+      shadow-card surface rounded-lg
       border-white border-solid border-2
       overflow-hidden
     ">
@@ -20,11 +20,11 @@
         v-if="doc.cover"
         :src="doc.cover"
         :alt="doc.title"
-        class="overflow-hidden aspect-square object-cover frosted-glass rounded-full border-2 border-white"
+        class="overflow-hidden aspect-square object-cover surface rounded-full border-2 border-white"
       />
       <Icon
         v-else
-        class="overflow-visible h-full w-full p-3 aspect-square frosted-glass rounded-full border-2 border-white"
+        class="overflow-visible h-full w-full p-3 aspect-square surface rounded-full border-2 border-white"
         size="4rem"
         :name="doc.icon || 'ph:cube'"
       />

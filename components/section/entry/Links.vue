@@ -62,7 +62,7 @@
               fixed z-50 min-w-40 py-1
               bg-sandy-brown text-deep-purple text-sm
               rounded-lg border-white border-solid border-2
-              drop-shadow-md overflow-hidden
+              shadow-card overflow-hidden
             "
           >
             <li v-for="l in hidden" :key="l.url" role="none">

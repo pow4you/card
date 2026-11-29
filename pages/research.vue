@@ -43,9 +43,3 @@
 
   useHead({ title: "Research · Lea" });
 </script>
-
-<style scoped lang="postcss">
-*{
-    @apply scroll-smooth scroll-mt-16
-}
-</style>

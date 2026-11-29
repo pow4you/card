@@ -5,7 +5,7 @@
       w-full h-fit 
       p-4
       
-      drop-shadow-md frosted-glass rounded-lg 
+      shadow-card surface rounded-lg 
       border-white border-solid border-2
     ">
       
