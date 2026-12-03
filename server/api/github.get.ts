@@ -1,6 +1,9 @@
 // GitHub numbers for the landing page, read from the public GitHub API.
-// `pnpm generate` prerenders this route, so the static site carries a snapshot from build
-// time and visitors never hit the API. Set GITHUB_TOKEN to raise the rate limit in CI.
+// The build prerenders /api/github as a snapshot, but Vercel builds with `nuxt build`, so pages
+// are rendered on the server and call this handler directly: it refetches at most once an hour
+// per server instance (cachedEventHandler below). Visitors' browsers never contact GitHub, and
+// no visitor data goes into these requests, so the privacy page doesn't need to mention GitHub.
+// Set GITHUB_TOKEN to raise the rate limit.
 //
 // Counts all my accounts together: the current one first, then older ones.
 

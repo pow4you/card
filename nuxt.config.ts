@@ -2,7 +2,8 @@
 export default defineNuxtConfig({
   modules: [
     '@nuxtjs/tailwindcss',
-    'nuxt-icon',
+    // <Icon> comes from modules/local-icons (registered automatically): icons are bundled at
+    // build time, so visitors' browsers never fetch them from a third party
     '@nuxt/image',
     "nuxt-lodash",
     "@nuxtjs/device",
