@@ -59,5 +59,5 @@ Files:
 | About page: how I work, experience, education, skills, contact | `conf/about.js` |
 | Upstream open-source contributions | `conf/contributions.js` |
 | Socials (landing page) | `conf/links.js` |
-| GitHub numbers (landing page) | fetched at build time by `server/api/github.get.ts` |
+| GitHub numbers (landing page) | fetched by `server/api/github.json.get.ts` (at build time, then at most hourly by the server) |
 | Names and pronouns | `conf/pronouns.js` |

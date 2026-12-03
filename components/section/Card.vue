@@ -1,13 +1,14 @@
 <template>
   <!-- data-section-*: picked up by the navbar's "On this page" row (AppSectionNav),
-       together with the id given to the card -->
+       together with the id given to the card.
+       overflow-hidden: clips the title bar's square corners to the rounded border -->
   <div
     :data-section-title="props.CardTitle"
     :data-section-icon="props.CardIcon"
     class="
       max-md:w-11/12 md:w-5/6 lg:w-2/3 h-fit
       flex flex-col
-      rounded-lg surface shadow-xl
+      rounded-lg surface shadow-xl overflow-hidden
       border-purple-100 border
   ">
     <div class="

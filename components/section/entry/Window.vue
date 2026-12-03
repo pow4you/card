@@ -40,7 +40,7 @@
         </SectionEntryLinks>
       </div>
 
-      <section v-if="doc.abstract" class="shadow-card surface rounded-lg border-white border-solid border-2">
+      <section v-if="doc.abstract" class="shadow-card surface rounded-lg border-white border-solid border-2 overflow-hidden">
         <h3 class="px-3 py-1.5 bg-periwinkle border-b border-white text-left text-base font-bold">Abstract</h3>
         <p class="p-3 text-sm">{{ doc.abstract }}</p>
       </section>

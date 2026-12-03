@@ -1,6 +1,6 @@
 <template>
   <li class="
-    shadow-card surface rounded-lg 
+    shadow-card surface rounded-lg overflow-hidden
     border-white border-solid border-2
   ">
     <div class="px-3 max-sm:px-2.5 py-2 max-sm:py-1.5 border-b border-white border-solid bg-periwinkle">

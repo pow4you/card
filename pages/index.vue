@@ -145,6 +145,8 @@
     return new Set(urls).size;
   });
 
-  // Snapshot from the GitHub API, taken at build time (server/api/github.get.ts)
-  const { data: github } = await useFetch("/api/github");
+  // Numbers from the GitHub API (server/api/github.json.get.ts). The ".json" matters: the
+  // prerendered copy is a static file, and without the extension Vercel serves it as
+  // application/octet-stream, so the stats vanished after navigating back to this page.
+  const { data: github } = await useFetch("/api/github.json");
 </script>

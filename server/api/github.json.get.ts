@@ -1,5 +1,5 @@
 // GitHub numbers for the landing page, read from the public GitHub API.
-// The build prerenders /api/github as a snapshot, but Vercel builds with `nuxt build`, so pages
+// The build prerenders /api/github.json as a snapshot, but Vercel builds with `nuxt build`, so pages
 // are rendered on the server and call this handler directly: it refetches at most once an hour
 // per server instance (cachedEventHandler below). Visitors' browsers never contact GitHub, and
 // no visitor data goes into these requests, so the privacy page doesn't need to mention GitHub.

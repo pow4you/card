@@ -20,8 +20,8 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      // GitHub numbers on the landing page: fetched once at build time (server/api/github.get.ts)
-      routes: ["/api/github"],
+      // GitHub numbers on the landing page: a snapshot taken at build time (server/api/github.json.get.ts)
+      routes: ["/api/github.json"],
     },
   },
 
