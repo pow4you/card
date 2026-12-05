@@ -6,6 +6,18 @@
       "runtimeExecutable": "C:\\Users\\morpl\\AppData\\Roaming\\JetBrains\\WebStorm2026.2\\node\\versions\\24.22.1\\node.exe",
       "runtimeArgs": ["node_modules/nuxi/bin/nuxi.mjs", "dev", "--port", "3000"],
       "port": 3000
+    },
+    {
+      "name": "card-static",
+      "runtimeExecutable": "C:\\Users\\morpl\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "runtimeArgs": ["-m", "http.server", "3001", "--directory", ".output/public"],
+      "port": 3001
+    },
+    {
+      "name": "card-ssr",
+      "runtimeExecutable": "C:\\Users\\morpl\\AppData\\Roaming\\JetBrains\\WebStorm2026.2\\node\\versions\\24.22.1\\node.exe",
+      "runtimeArgs": [".output/server/index.mjs"],
+      "port": 3000
     }
   ]
 }

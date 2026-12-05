@@ -23,7 +23,7 @@ New layout, mobile fixes, analytics, refreshed links.
 
 ## 2026-11-28 · Rebuilt as a showcase
 
-Added the Projects and Research pages. Each entry gets an overview card that links straight to its source, distribution and showcase, plus its own window with notes and images.
+Added the Projects and Research pages. Each entry gets an overview card that links straight to its source, distribution and showcase, plus its own window with notes and images. The landing page opens with a Hotlist of what I'm working on now, followed by a GitHub section with numbers pulled from the GitHub API at build time.
 
 ## 2026-11-29 · Fixes from a three-person test
 
@@ -33,3 +33,13 @@ Three people tested the site. This round fixes what came up:
 - **Stuck hover on phones.** A tap counted as a hover and stayed highlighted. Hover effects now only apply with a mouse.
 - **Section links.** Every page gets an "On this page" row in the navbar, read from its windows, with the current section underlined. It replaces the About page's floating link bar, which took three rows on a phone.
 - **Smaller things.** The "go further" links match the navbar tabs, two older YouTube channels are back under Socials, Recently pushed shows full descriptions, and the GitHub numbers include my older account, Morplson.
+
+## 2026-12-03 · Display fixes
+
+- **GitHub numbers disappearing.** After leaving the home page and coming back, the GitHub section was gone. The numbers are saved as a file at build time, and without a file extension Vercel served it as `application/octet-stream`, which the page couldn't read. It's `/api/github.json` now.
+- **Icon sizes.** The large icons in the project and social cards had shrunk to text size. They're full size again.
+- **Title bar corners.** Window title bars stuck out past the rounded corners. Windows now clip their contents.
+
+## 2026-12-05 · MakerWorld
+
+Added my new MakerWorld account to Socials, for the 3D-printable models I design.

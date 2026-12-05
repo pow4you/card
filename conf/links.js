@@ -28,6 +28,16 @@ export default
           "icon": "fa6-brands:instagram"
         },
         {
+          // No MakerWorld logo in the icon sets; MakerWorld is run by Bambu Lab
+          "platform": "makerworld",
+          "name": "MakerWorld",
+          "user": "@powo",
+          "link": "https://makerworld.com/@powo",
+          "img": null,
+          "description": "New account for the 3D-printable models I design.",
+          "icon": "simple-icons:bambulab"
+        },
+        {
           "platform": "youtube",
           "name": "YouTube",
           "user": "@powcat",

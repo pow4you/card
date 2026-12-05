@@ -56,7 +56,7 @@
       <section class="col-span-4 max-md:col-span-12 flex flex-col gap-3">
         <h1 class="text-center">Socials</h1>
         <p class="text-justify sm:pr-2">
-          Code goes to GitHub, cosplay to Instagram, and the art I made at TGM lives on YouTube.
+          Code goes to GitHub, 3D-printable models to MakerWorld, cosplay to Instagram, and the art I made at TGM lives on YouTube.
           That's everywhere I post. Projects and research have their own pages.
         </p>
         <AppLinkCard
