@@ -8,9 +8,7 @@ export default
                 "Lea"
             ],
             "Aliases": [
-                "Powowo",
-                "Lea Houston",
-                "Nghariad"
+                "Powowo"
             ]
         }
     },

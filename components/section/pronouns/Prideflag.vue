@@ -1,11 +1,6 @@
 <template>
-  <div
-    :class="
-      orientation?orientation:'horizontal'
-    "
-  >
-    <div id="flag" :class="'h-full w-full ' + flag"></div>
-    
+  <div :class="['prideflag', props.orientation ?? 'horizontal']">
+    <div :class="['h-full', 'w-full', props.flag]"></div>
   </div>
 </template>
 
@@ -16,7 +11,7 @@
       
       "gay" | "gay-7bars" | 
       "lesbian" | "lesbian-7bars" | 
-      "bi" | "pan" | 
+      "bi" | "bisexual" | "pan" | "pansexual" | 
       "ace" | "asexual" | "aro" | "aromantic" | "demi" | "demisexual" |
       
       "trans" | "transgender" | "enby" | "non-binary"
@@ -24,14 +19,13 @@
     orientation?: "horizontal" | "vertical";
   }>();
 
-  const { flag, orientation } = props;
 </script>
 
 
 
-<style>
-:root {
-  --orientation: 0turn;
+<style scoped>
+.prideflag {
+  --orientation: 0.25turn;
 }
 
 
@@ -101,7 +95,7 @@
 .bi, .bisexual {
 	background: linear-gradient(
 	  var(--orientation),
-	  #d07 37.55%,
+	  #d07 37.5%,
 		#959 37.5%, 62.5%,
 		#03a 62.5%);
 }

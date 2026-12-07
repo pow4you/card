@@ -36,13 +36,17 @@
           <h2 class="text-center">
             <Icon class="-mt-1 mr-1" :name="section.icon"></Icon>{{ useCapitalize(section.name) }}
           </h2>
-          <ul class="grid auto-cols-auto grid-flow-row-dense max-lg:grid-cols-2 grid-cols-3 gap-2.5 max-sm:gap-1.5 text-sm max-sm:text-xs px-1.5">
-            <SectionPronounsListblock
-              v-for="(items, heading) in section.items"
-              :key="heading"
-              :heading="heading"
-              :items="items"
-            ></SectionPronounsListblock>
+          <ul class="flex flex-wrap justify-center
+            justify-evenly gap-2.5 max-sm:gap-1.5
+            [&>*]:max-lg:w-[calc((100%-0.625rem)/2)]
+            [&>*]:lg:w-[calc((100%-2*0.625rem)/3)]
+            text-sm max-sm:text-xs px-1.5">
+              <SectionPronounsListblock
+                v-for="(items, heading) in section.items"
+                :key="heading"
+                :heading="heading"
+                :items="items"
+              ></SectionPronounsListblock>
           </ul>
         </div>
 
@@ -124,6 +128,8 @@
 </template>
 
 <script lang="ts" setup>
+  import { Prideflag } from "@prideflag/vue";
+
   const appConfig = useAppConfig();
   const { links, pronouns } = appConfig;
 

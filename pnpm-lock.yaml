@@ -14,6 +14,9 @@ dependencies:
   '@nuxtjs/device':
     specifier: ^3.1.1
     version: 3.1.1
+  '@prideflag/vue':
+    specifier: link:..\prideflag\packages\vue
+    version: link:../prideflag/packages/vue
   '@vercel/analytics':
     specifier: ^1.2.2
     version: 1.2.2
