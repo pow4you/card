@@ -5,6 +5,7 @@ summary: Message passing between Python processes with no broker, no config file
 icon: ph:broadcast
 role: Author & maintainer
 year: 2026 – now
+category: library
 status: active
 license: MIT
 tags: [Python, asyncio, UDP, ZeroMQ RFC 48, Actor model, uv, GitHub Actions]

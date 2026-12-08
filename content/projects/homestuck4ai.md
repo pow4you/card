@@ -4,6 +4,7 @@ summary: An AI-first mirror of the Homestuck webcomic. JavaScript, styling and e
 icon: ph:robot
 role: Author
 year: 2026
+category: app
 tags: [JavaScript, Node.js, Vercel, AI agents]
 links:
   repo: https://github.com/pow4you/homestuck4ai

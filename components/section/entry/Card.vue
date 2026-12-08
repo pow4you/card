@@ -53,6 +53,7 @@
           <AppTag v-if="doc.kind" icon="ph:bookmark-simple">{{ doc.kind }}</AppTag>
           <AppTag v-if="status" :icon="status.icon">{{ status.label }}</AppTag>
           <AppTag v-if="doc.year" icon="ph:calendar-blank">{{ doc.year }}</AppTag>
+          <AppTag v-if="updated.exact" icon="ph:clock-counter-clockwise" title="Last updated">{{ updated.date }}</AppTag>
         </div>
       </NuxtLink>
 
@@ -78,5 +79,7 @@
   const props = defineProps<{ doc: Record<string, any>; anchor: string; base?: string }>();
 
   const status = computed(() => useEntryStatus(props.doc.status));
+  // Only shown when it's a real day (front matter or diary), so the build year doesn't matter here
+  const updated = computed(() => useEntryUpdated(props.doc, 0));
   const target = computed(() => `${props.base ?? ""}#${props.anchor}`);
 </script>

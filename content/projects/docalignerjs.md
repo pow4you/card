@@ -4,6 +4,7 @@ summary: Document corner detection on the device, in the browser. A JavaScript p
 icon: ph:frame-corners
 role: Author
 year: 2026
+category: library
 status: active
 license: Apache-2.0
 tags: [JavaScript, ONNX Runtime Web, WebGPU, WebAssembly, Web Workers, Computer vision, TypeScript types]

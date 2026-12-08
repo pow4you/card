@@ -4,6 +4,7 @@ summary: A hands-on course in data science, neural networks and applied ML. I de
 icon: ph:brain
 role: Learner (and co-designer)
 year: 2026
+category: learning
 status: learning
 tags: [Python, NumPy, PyTorch, pytest]
 links:

@@ -4,6 +4,7 @@ card_title: Workbench
 summary: Smaller experiments, course work and things I built to learn something. Each one is small, but together they show how I pick things up.
 icon: ph:toolbox
 year: 2022 – now
+category: learning
 order: 99
 ---
 

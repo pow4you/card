@@ -5,6 +5,7 @@ icon: ph:mountains
 # TODO: name the part you built, e.g. "Backend services" or "Frontend & API"
 role: Team project · FH Technikum Wien
 year: 2022 – 2024
+category: coursework
 status: finished
 tags: [Java, Spring Boot, Hibernate, PostgreSQL, RabbitMQ, MinIO, Docker, OpenStreetMap, Microservices]
 order: 10

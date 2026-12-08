@@ -4,6 +4,7 @@ summary: "Handwriting to pen strokes: a small Python API around Google Research'
 icon: ph:signature
 role: Author
 year: 2026
+category: library
 status: active
 license: Apache-2.0
 tags: [Python, TensorFlow, Docker, CUDA, ROCm, OCR]

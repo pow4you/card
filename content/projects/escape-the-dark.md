@@ -4,6 +4,7 @@ summary: NFC-based real-time positioning for a commercial escape room, on ARM mi
 icon: ph:door-open
 role: School project · TGM Wien
 year: 2019 – 2020
+category: coursework
 status: finished
 tags: [Embedded, Arduino, Raspberry Pi, NFC, CAN, UART, I2C]
 order: 11

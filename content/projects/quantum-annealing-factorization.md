@@ -5,6 +5,7 @@ summary: Integer factorization on a quantum annealer. I made a Chinese research 
 icon: ph:atom
 role: Translation, modernisation, proof of concept
 year: 2023 – 2024
+category: research
 status: finished
 tags: [Python, D-Wave Ocean, Quantum annealing, QUBO, Cryptography]
 links:
