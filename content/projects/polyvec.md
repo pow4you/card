@@ -4,6 +4,7 @@ summary: "Line-drawing vectorization with PolyVector fields: an image goes in, s
 icon: ph:pen-nib
 role: Author
 year: 2026
+category: library
 status: active
 tags: [Python, C++, CMake, vcpkg, Wheels, PyTorch, GitHub Actions, Computer vision]
 links:

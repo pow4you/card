@@ -13,19 +13,28 @@
         </p>
       </section>
 
-      <ul v-if="projects?.length" class="grid gap-3 lg:grid-cols-2">
+      <SectionProjectsFilters v-if="projects?.length" :search="search" :total="projects.length" />
+
+      <ul v-if="search.results.length" class="grid gap-3 lg:grid-cols-2">
         <SectionEntryCard
-          v-for="doc in projects"
+          v-for="doc in search.results"
           :key="doc._path"
           :doc="doc"
           :anchor="useEntryAnchor(doc)"
         />
         <SectionEntryCard
-          v-if="contributions.length"
+          v-if="contributions.length && !search.isFiltered"
           :doc="contributionsCard"
           anchor="Contributions"
         />
       </ul>
+
+      <p v-else-if="projects?.length" class="text-center">
+        Nothing matches.
+        <button type="button" class="underline decoration-pink-400 underline-offset-2" @click="search.reset()">
+          Clear filters
+        </button>
+      </p>
 
       <p v-else class="text-center">Nothing listed here yet – check back soon.</p>
     </div>
@@ -65,6 +74,11 @@
   const { data: projects } = await useAsyncData("projects", () =>
     queryContent("projects").sort({ order: 1, $numeric: true }).find()
   );
+
+  // Search, filters and sorting for the cards. The windows below keep their own order.
+  // "now" in a project's years is the year the page was built, so the server and the browser agree.
+  const buildYear = useState("build-year", () => new Date().getFullYear());
+  const search = reactive(useProjectSearch(projects, buildYear.value));
 
   const appConfig = useAppConfig();
   const contributions = appConfig.contributions.filter(item => import.meta.dev || !item.draft);

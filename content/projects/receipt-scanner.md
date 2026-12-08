@@ -4,6 +4,7 @@ summary: A progressive web app that reads receipts entirely on the device. Edge 
 icon: ph:receipt
 role: Author
 year: 2025 – now
+category: app
 status: active
 tags: [Nuxt, Vue, TypeScript, PWA, OpenCV.js, ONNX, PaddleOCR, WebLLM]
 # links:

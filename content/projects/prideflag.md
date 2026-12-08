@@ -7,8 +7,13 @@ year: 2023, 2026 – now
 category: library
 status: wip
 tags: [TypeScript, Vue, React, Preact, Solid, Svelte, Angular, Web Components, CSS, SVG, Vitest, pnpm workspaces]
+links:
+  repo: https://github.com/pow4you/prideflag
 order: 14
 ---
+
+::prideflag-demo
+::
 
 Each flag is a single `<div>` with its stripes as a CSS `linear-gradient`, and triangles, chevrons and symbols drawn as SVG layers in the same background. There are no images, icon fonts or global class names, and the parent sets the size. The flags on this site's home page use it.
 
@@ -19,8 +24,7 @@ Each flag is a single `<div>` with its stripes as a CSS `linear-gradient`, and t
 
 The packages aren't on npm yet. This window runs the Vue version: pick a flag, then click it to copy its code.
 
-::prideflag-demo
-::
+
 
 ## 2023-09-26 · A flag component for this site
 

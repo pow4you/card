@@ -13,17 +13,19 @@ title: my-project
 summary: One or two sentences, shown on the card and at the top of the window.
 icon: ph:rocket-launch          # any Iconify name
 role: Author
-year: 2026 – now
+year: 2026 – now                # "now" counts as the build year in the year filter
+category: library               # library | app | research | coursework | learning, or a list: [app, coursework]
 status: active                  # active | maintained | finished | archived | wip | learning
 license: MIT
-tags: [Python, asyncio]
+tags: [Python, asyncio]         # filter buttons on /projects/; tags used by 2+ projects show first
 links:
   repo: https://github.com/…    # → Source
   dist: https://pypi.org/…      # → PyPI / npm / Releases / Download (picked from the URL), can be a list
   showcase: https://…           # → Showcase (live demo, video, …)
   docs: https://…
   pdf: /papers/thesis.pdf       # → PDF button + inline viewer
-order: 3                        # position on the page (lower comes first)
+updated: 2026-12-05             # optional: overrides the last-updated date taken from the diary
+order: 3                        # position when sorted by "Featured" (lower comes first)
 hot: 1                          # also show it in the landing page's Hotlist, in this order
 spotlight: true                 # star on the card
 draft: true                     # only visible in `pnpm dev`, left out of the build
@@ -36,6 +38,7 @@ What the project is, in a few paragraphs.
 ## 2026-11-28 · A diary entry
 
 Each `##` heading becomes a dated log entry. Add new ones at the bottom.
+The newest date here is the project's "last updated" date: /projects/ sorts by it, and the card shows it.
 ```
 
 Research entries can also use:

@@ -4,6 +4,7 @@ summary: A blockchain-backed register for pet health records, with an NFC reader
 icon: lucide:paw-print
 role: NFC reader in the team project at FH Technikum Wien · solo revival since 2026
 year: 2022 – 2024, 2026 – now
+category: [app, coursework]
 status: active
 tags: [React, Web3, Blockchain, NFC, Teamwork, Nuxt, Vue, TypeScript]
 links:

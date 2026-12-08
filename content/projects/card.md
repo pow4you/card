@@ -4,6 +4,7 @@ summary: This website. It started in 2023 as a social-media link card, and in 20
 icon: ph:identification-card
 role: Design & development
 year: 2023 – now
+category: app
 status: active
 tags: [Nuxt 3, Vue, Tailwind CSS, Nuxt Content, TypeScript]
 links:

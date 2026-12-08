@@ -4,6 +4,7 @@ summary: A small, no-nonsense music player for iOS in SwiftUI, my first Swift pr
 icon: ph:music-notes
 role: Author
 year: 2026
+category: app
 status: wip
 tags: [Swift, SwiftUI, SwiftData, AVFoundation, MediaPlayer, iOS]
 links:
