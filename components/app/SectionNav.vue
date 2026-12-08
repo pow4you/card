@@ -1,6 +1,6 @@
 <template>
   <!-- Second navbar row: every SectionCard on the current page (read from the page itself),
-       current one underlined. One line; when it's wider than the screen it scrolls sideways
+       current one underlined (the underline slides as you scroll). One line; when it's wider than the screen it scrolls sideways
        (swipe, or the mouse wheel over the row) instead of wrapping. -->
   <nav
     ref="row"
@@ -10,25 +10,35 @@
   >
     <!-- min-h: the links only exist once the page has loaded in the browser, so the row
          keeps its height from the start and nothing below it jumps -->
-    <div class="flex w-max mx-auto gap-1 px-2 py-1 min-h-8">
+    <div ref="links" class="relative flex w-max mx-auto gap-1 px-2 py-1 min-h-8" v-on="underline.events">
       <NuxtLink
         v-for="s in sections"
         :key="s.id"
         :to="`${base}#${s.id}`"
         :data-id="s.id"
         :aria-current="active === s.id ? 'location' : undefined"
+        :data-active="active === s.id || undefined"
         active-class=""
         exact-active-class=""
         class="
           flex items-center gap-1 px-2 py-0.5 rounded whitespace-nowrap
-          decoration-pink-400 decoration-2 underline-offset-4
           pink-hover transition-colors
         "
-        :class="active === s.id ? 'underline bg-white/30' : ''"
+        :class="active === s.id ? 'bg-white/30' : ''"
         @click="active = s.id"
       >
         <Icon v-if="s.icon" :name="s.icon" /> {{ s.title }}
       </NuxtLink>
+
+      <!-- Sliding underline: under the current section, follows the mouse over the row -->
+      <span
+        aria-hidden="true"
+        class="
+          absolute h-[0.175rem] rounded-full bg-pink-400 pointer-events-none
+          transition-all duration-300 ease-in-out motion-reduce:transition-none
+        "
+        :style="underline.style.value"
+      />
     </div>
   </nav>
 </template>
@@ -110,6 +120,10 @@
     r.scrollLeft += dy;
     e.preventDefault();
   };
+
+  const links = ref(null);
+  const underline = useSlidingUnderline(links, { activeSelector: "[data-active]", offset: -4 });
+  watch([sections, active], underline.refresh);
 
   // Keep the current item in view when the row is wider than the screen
   watch(active, async (id) => {
