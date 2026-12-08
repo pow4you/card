@@ -4,17 +4,16 @@
     <div class="p-4 max-sm:p-3 gap-4 grid grid-cols-12 auto-rows-auto">
 
       <section class="flex flex-col col-span-4 gap-1 max-sm:hidden">
-        <nuxt-img src="/assets/images/tis_a_pow.webp" alt="this ia a pow">
-          <SectionPronounsPrideflag
-            class="h-5"
-            flag="lesbian"
-          ></SectionPronounsPrideflag>
-        </nuxt-img>
+        <nuxt-img src="/assets/images/tis_a_pow.webp" alt="this ia a pow" />
 
-        <SectionPronounsPrideflag
-          class="h-5"
-          flag="trans"
-        ></SectionPronounsPrideflag>
+        <Prideflag class="h-5" flag="lesbian" />
+
+        <Prideflag class="h-5" flag="trans" />
+
+        <!-- The real flag: upright stripes and 5:3, so the rings are drawn at their real size -->
+        <Prideflag class="aspect-[5/3]" flag="mogai" orientation="vertical" />
+
+        <AppMoreLink to="/projects/#prideflag" class="mt-2">Make your own</AppMoreLink>
       </section>
 
       <section class="col-span-8 max-sm:col-span-12 flex flex-col gap-2">

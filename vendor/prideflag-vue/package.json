@@ -1,0 +1,18 @@
+{
+  "name": "@prideflag/vue",
+  "version": "0.2.0",
+  "description": "Vue 3 component that renders pride flags as CSS gradient stripes",
+  "private": true,
+  "sideEffects": false,
+  "module": "./index.mjs",
+  "types": "./types/vue/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/vue/src/index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  }
+}
