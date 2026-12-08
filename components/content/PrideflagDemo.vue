@@ -22,7 +22,7 @@
       <button
         type="button"
         :class="[
-          'block rounded-md overflow-hidden border-2 border-white shadow-card cursor-copy transition-transform hover:scale-[1.02]',
+          'block rounded-md overflow-hidden border-2 border-white shadow-card cursor-copy transition-transform hover:scale-[1.03] active:scale-[0.96]',
           orientation === 'vertical' ? 'w-full max-w-[16rem]' : 'w-full',
         ]"
         :aria-label="`Copy the ${current.name} code for the ${flag} flag`"
